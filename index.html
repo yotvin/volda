@@ -1,120 +1,98 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<title>Volda AI</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yotvin – Site fermé définitivement</title>
 <style>
-body {margin:0;font-family:Arial;background:#0f172a;color:white;}
-
-header {background:#1e293b;padding:15px;}
-.logoContainer {display:flex;align-items:center;justify-content:center;gap:10px;}
-.logo {width:35px;height:35px;border-radius:8px;}
-
-#chat {height:70vh;overflow-y:auto;padding:15px;}
-.message {margin:10px 0;padding:12px;border-radius:12px;max-width:80%;}
-.user {background:#3b82f6;margin-left:auto;}
-.bot {background:#334155;}
-.typing {opacity:0.6;font-style:italic;}
-
-img {width:100%;border-radius:10px;margin-top:10px;}
-
-#inputZone {display:flex;padding:10px;background:#1e293b;}
-input {flex:1;padding:12px;border:none;border-radius:8px;}
-button {margin-left:10px;padding:12px;background:#22c55e;border:none;border-radius:8px;}
+  :root {
+    --bg: #c9cbcd;
+    --panel: #d8dadc;
+    --ink: #2b2e31;
+    --muted: #5d6266;
+    --line: #9a9ea2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #2a2c2e;
+      --panel: #34373a;
+      --ink: #e4e6e8;
+      --muted: #a2a7ab;
+      --line: #55595d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
+  }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    max-width: 520px;
+    padding: 48px 0 24px;
+  }
+  .icon { width: 120px; height: 120px; color: var(--muted); margin-bottom: 28px; }
+  .brand { font-size: 1rem; font-weight: 600; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 16px; font-weight: 700; }
+  p { font-size: 1.05rem; line-height: 1.6; margin: 0; color: var(--muted); max-width: 46ch; }
+  footer {
+    width: 100%;
+    max-width: 520px;
+    border-top: 1px solid var(--line);
+    padding: 16px 0 24px;
+    text-align: center;
+    font-size: .85rem;
+    color: var(--muted);
+  }
+  #code {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 10px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    color: var(--ink);
+  }
 </style>
 </head>
-
 <body>
 
-<header>
-<div class="logoContainer">
-<img src="volda logo.png" class="logo">
-<span>Volda AI</span>
-</div>
-</header>
+<main>
+  <!-- Icône de fermeture définitive -->
+  <svg class="icon" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fermeture définitive">
+    <circle cx="60" cy="60" r="52"/>
+    <path d="M36 36 L84 84"/>
+    <path d="M84 36 L36 84"/>
+  </svg>
 
-<div id="chat"></div>
+  <p class="brand">YOTVIN</p>
+  <h1>Ce site est définitivement fermé</h1>
+  <p>Merci à toutes celles et ceux qui ont fait vivre Yotvin. Le site n’est plus accessible et ne rouvrira pas.</p>
+</main>
 
-<div id="inputZone">
-<input id="userInput" placeholder="Écris ton message...">
-<button onclick="send()">Envoyer</button>
-</div>
+<footer>
+  Code :<span id="code">YOTVIN-0000</span>
+</footer>
 
+<!-- ✏️ Pour changer le code, modifie seulement la valeur ci-dessous -->
 <script>
-
-const chat=document.getElementById("chat");
-let memory=[];
-
-function add(type,text=""){
-let d=document.createElement("div");
-d.className="message "+type;
-d.innerHTML=text;
-chat.appendChild(d);
-chat.scrollTop=chat.scrollHeight;
-return d;
-}
-
-function type(el,text,s=12){
-let i=0;el.innerHTML="";
-(function t(){if(i<text.length){el.innerHTML+=text[i++];setTimeout(t,s);}})();
-}
-
-function clean(t){
-return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-}
-
-function extract(text){
-return clean(text).split(" ").slice(-2).join(" ");
-}
-
-function ai(input){
-
-let txt=clean(input);
-memory.push(input);
-
-if(/heure/.test(txt)) return {t:"Il est "+new Date().toLocaleTimeString()};
-if(/date|jour/.test(txt)) return {t:"Nous sommes le "+new Date().toLocaleDateString()};
-if(/meteo|temps/.test(txt)) return {t:"Météo : 18°C ensoleillé"};
-if(/bonjour|salut/.test(txt)) return {t:"Bonjour 😊 comment puis-je t'aider ?"};
-if(/au revoir|bye/.test(txt)) return {t:"Au revoir 👋 à bientôt !"};
-  if(/non|nan|nn/.test(txt)) return {t:"Pourquoi non ? quelque chose ne va pas ?"};
-
-let topic=extract(input);
-
-return {
-t:"Voici ce que j'ai trouvé 🔎",
-h:`<img src="https://loremflickr.com/400/200/${topic}" onerror="this.src='https://loremflickr.com/400/200/nature'">`
-};
-
-}
-
-function send(){
-let input=userInput.value;
-if(!input) return;
-
-add("user",input);
-let b=add("bot typing","Volda réfléchit...");
-
-setTimeout(()=>{
-let r=ai(input);
-b.classList.remove("typing");
-
-type(b,r.t);
-
-if(r.h){
-setTimeout(()=>{b.innerHTML+=r.h;},r.t.length*12);
-}
-
-},500);
-
-userInput.value="";
-}
-
-userInput.addEventListener("keypress",e=>{
-if(e.key==="Enter") send();
-});
-
+  var CODE = "YOTVIN-0000";
+  document.getElementById("code").textContent = CODE;
 </script>
+
 </body>
 </html>
