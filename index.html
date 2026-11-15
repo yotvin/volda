@@ -2,97 +2,222 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Volda – Site fermé définitivement</title>
+<title>Yotvin – Site fermé définitivement</title>
 <style>
-  :root {
-    --bg: #c9cbcd;
-    --panel: #d8dadc;
-    --ink: #2b2e31;
-    --muted: #5d6266;
-    --line: #9a9ea2;
-  }
+  :root { --bg: #c9cbcd; --panel: #d8dadc; --ink: #2b2e31; --muted: #5d6266; --line: #9a9ea2; }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #2a2c2e;
-      --panel: #34373a;
-      --ink: #e4e6e8;
-      --muted: #a2a7ab;
-      --line: #55595d;
-    }
+    :root:not([data-theme="light"]) { --bg: #2a2c2e; --panel: #34373a; --ink: #e4e6e8; --muted: #a2a7ab; --line: #55595d; }
   }
+  :root[data-theme="dark"] { --bg: #2a2c2e; --panel: #34373a; --ink: #e4e6e8; --muted: #a2a7ab; --line: #55595d; }
   * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
   body {
-    background: var(--bg);
-    color: var(--ink);
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
     font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
     padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
   }
-  main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    max-width: 520px;
-    padding: 48px 0 24px;
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 0 32px; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-weight: 600; letter-spacing: .08em; color: var(--muted); }
+  button, .btn {
+    font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 18px; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600;
   }
-  .icon { width: 120px; height: 120px; color: var(--muted); margin-bottom: 28px; }
-  .brand { font-size: 1rem; font-weight: 600; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
-  h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 16px; font-weight: 700; }
-  p { font-size: 1.05rem; line-height: 1.6; margin: 0; color: var(--muted); max-width: 46ch; }
-  footer {
-    width: 100%;
-    max-width: 520px;
-    border-top: 1px solid var(--line);
-    padding: 16px 0 24px;
-    text-align: center;
-    font-size: .85rem;
-    color: var(--muted);
-  }
-  #code {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 2px 10px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    color: var(--ink);
-  }
+  button:hover, .btn:hover { border-color: var(--ink); }
+  .tbtn { border-radius: 999px; padding: 8px 14px; font-size: .85rem; font-weight: 500; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; padding: 56px 0 24px; }
+  .left { text-align: left; }
+  .icon { width: 120px; height: 120px; color: var(--muted); }
+  h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 24px 0 16px; }
+  .lead { color: var(--muted); line-height: 1.65; font-size: 1.1rem; max-width: 44ch; margin: 0; }
+  .status { margin: 28px 0 20px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; display: inline-block; min-width: 260px; }
+  .status b { display: block; font-size: 1.4rem; }
+  .status span { color: var(--muted); font-size: .9rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .actions svg { width: 18px; height: 18px; }
+  .codebox { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 28px; }
+  .codebox h2 { margin: 0 0 12px; }
+  #code { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.5rem; padding: 14px; text-align: center; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; word-break: break-all; }
+  .row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .row button { flex: 1; }
+  #history { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  #history button { padding: 4px 10px; font-size: .8rem; font-weight: 400; font-family: ui-monospace, Menlo, Consolas, monospace; border-radius: 6px; }
+  .hint { margin: 12px 0 0; font-size: .8rem; color: var(--muted); }
+  h2 { font-size: 1.1rem; margin: 0 0 12px; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; }
+  summary { padding: 15px 16px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--muted); font-size: 1.3rem; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0; padding: 0 16px 16px; color: var(--muted); line-height: 1.55; }
+  footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); text-align: center; font-size: .85rem; color: var(--muted); }
+  #foot { display: inline-block; margin-left: 6px; padding: 3px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--ink); }
+  #toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 999px; font-size: .9rem; opacity: 0; pointer-events: none; transition: .2s; }
+  #toast.on { opacity: 1; transform: translate(-50%, 0); }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; gap: 32px; padding-top: 32px; } .left { text-align: center; } .lead { margin: 0 auto; } .actions { justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<main>
-  <!-- Icône de fermeture définitive -->
-  <svg class="icon" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fermeture définitive">
-    <circle cx="60" cy="60" r="52"/>
-    <path d="M36 36 L84 84"/>
-    <path d="M84 36 L36 84"/>
-  </svg>
+  <div class="top">
+    <span class="brand">YOTVIN</span>
+    <button class="tbtn" id="theme" type="button">Thème : auto</button>
+  </div>
 
-  <p class="brand">YOTVIN</p>
-  <h1>Ce site est définitivement fermé</h1>
-  <p>Merci à toutes celles et ceux qui ont fait vivre Volda. Le site n’est plus accessible et ne rouvrira pas.</p>
-</main>
+  <div class="grid">
+    <section class="left">
+      <svg class="icon" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" role="img" aria-label="Fermeture définitive">
+        <circle cx="60" cy="60" r="52"/><path d="M36 36 L84 84"/><path d="M84 36 L36 84"/>
+      </svg>
+      <h1>Ce site est définitivement fermé</h1>
+      <p class="lead">Merci à toutes celles et ceux qui ont fait vivre Yotvin. Le site n’est plus accessible et ne rouvrira pas.</p>
 
-<footer>
-  Code :<span id="code">YOTVIN-V0114774</span>
-</footer>
+      <div class="status" aria-live="polite"><b id="count">…</b><span id="date"></span></div>
 
-<!-- ✏️ Pour changer le code, modifie seulement la valeur ci-dessous -->
+      <div class="actions">
+        <a id="mail" class="btn" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact
+        </a>
+        <button id="share" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>Partager
+        </button>
+      </div>
+    </section>
+
+    <section>
+      <div class="codebox">
+        <h2>Votre code</h2>
+        <code id="code" tabindex="0" title="Cliquer pour copier"></code>
+        <div class="row">
+          <button id="copy" type="button">Copier</button>
+          <button id="regen" type="button">Nouveau code aléatoire</button>
+        </div>
+        <div id="history" aria-label="Codes précédents"></div>
+        <p class="hint">Un code différent est généré à chaque visite.</p>
+      </div>
+
+      <h2>Questions fréquentes</h2>
+      <details><summary>Puis-je récupérer mes données ?</summary><p id="faq-data"></p></details>
+      <details><summary>Le site va-t-il rouvrir ?</summary><p>Non. La fermeture est définitive et le site ne sera pas remis en ligne.</p></details>
+      <details><summary>Mon abonnement ou mes paiements ?</summary><p>Aucun nouveau prélèvement n’est effectué. Pour toute question de remboursement, utilisez le bouton Contact en indiquant votre code.</p></details>
+      <details><summary>Existe-t-il une alternative ?</summary><p id="faq-alt"></p></details>
+    </section>
+  </div>
+
+  <footer>Code :<span id="foot"></span></footer>
+</div>
+
+<div id="toast" role="status"></div>
+
+<!-- ✏️ MODIFIE ICI : valeurs de la page -->
 <script>
-  var CODE = "YOTVIN-V0114774";
-  document.getElementById("code").textContent = CODE;
+  var CONFIG = {
+    PREFIXE: "YOTVIN",                    // début du code aléatoire
+    LONGUEUR: 8,                          // nombre de caractères aléatoires (groupés par 4)
+    DATE_FERMETURE: "2026-11-15",         // format AAAA-MM-JJ
+    EMAIL: "contact@exemple.com",         // adresse du bouton Contact
+    DONNEES: "Vos données seront supprimées définitivement. Pour demander une copie avant suppression, écrivez-nous via le bouton Contact.",
+    ALTERNATIVE: "Nous n’avons pas d’alternative officielle à vous proposer pour le moment."
+  };
 </script>
 
+<script>
+  (function () {
+    var C = CONFIG, $ = function (id) { return document.getElementById(id); };
+    var root = document.documentElement, current = "", history = [];
+
+    // Code aléatoire (sans 0/O/1/I pour éviter les confusions)
+    var ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    function randomCode() {
+      var bytes = new Uint8Array(C.LONGUEUR);
+      (window.crypto || window.msCrypto).getRandomValues(bytes);
+      var s = "";
+      for (var i = 0; i < bytes.length; i++) {
+        s += ALPHA[bytes[i] % ALPHA.length];
+        if (i % 4 === 3 && i < bytes.length - 1) s += "-";
+      }
+      return C.PREFIXE + "-" + s;
+    }
+    function setCode(c) {
+      current = c;
+      $("code").textContent = c; $("foot").textContent = c;
+      $("mail").href = "mailto:" + C.EMAIL + "?subject=" + encodeURIComponent("Yotvin – " + c);
+    }
+    function renderHistory() {
+      var h = $("history"); h.innerHTML = "";
+      history.slice(-5).reverse().forEach(function (c) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = c; b.title = "Réutiliser ce code";
+        b.onclick = function () { setCode(c); toast("Code restauré"); };
+        h.appendChild(b);
+      });
+    }
+    $("regen").onclick = function () {
+      history.push(current); renderHistory();
+      setCode(randomCode()); toast("Nouveau code généré");
+    };
+    setCode(randomCode());
+
+    $("faq-data").textContent = C.DONNEES;
+    $("faq-alt").textContent = C.ALTERNATIVE;
+
+    var tt;
+    function toast(msg) {
+      var t = $("toast"); t.textContent = msg; t.classList.add("on");
+      clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("on"); }, 2000);
+    }
+
+    // Statut
+    var d = new Date(C.DATE_FERMETURE + "T00:00:00"), diff = new Date() - d;
+    var days = Math.floor(Math.abs(diff) / 86400000), s = days > 1 ? "s" : "";
+    $("count").textContent = diff >= 0
+      ? (days === 0 ? "Fermé aujourd’hui" : "Fermé depuis " + days + " jour" + s)
+      : "Fermeture dans " + days + " jour" + s;
+    $("date").textContent = "Date de fermeture : " + d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+
+    // Copier
+    function copy() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(current).then(function () { toast("Code copié"); }, function () { toast(current); });
+      } else { toast(current); }
+    }
+    $("copy").onclick = copy; $("code").onclick = copy;
+    $("code").onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copy(); } };
+
+    // Partager
+    $("share").onclick = function () {
+      var data = { title: "Yotvin", text: "Le site Yotvin est définitivement fermé.", url: location.href };
+      if (navigator.share) { navigator.share(data).catch(function () {}); }
+      else if (navigator.clipboard) { navigator.clipboard.writeText(location.href).then(function () { toast("Lien copié"); }, function () {}); }
+    };
+
+    // Thème
+    var modes = ["auto", "light", "dark"], labels = { auto: "auto", light: "clair", dark: "sombre" }, mode = "auto";
+    try { mode = localStorage.getItem("yotvin-theme") || "auto"; } catch (e) {}
+    function apply() {
+      if (mode === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+      $("theme").textContent = "Thème : " + labels[mode];
+    }
+    $("theme").onclick = function () {
+      mode = modes[(modes.indexOf(mode) + 1) % 3];
+      try { localStorage.setItem("yotvin-theme", mode); } catch (e) {}
+      apply();
+    };
+    apply();
+
+    // Une seule question ouverte à la fois
+    var all = document.querySelectorAll("details");
+    all.forEach(function (x) {
+      x.addEventListener("toggle", function () {
+        if (x.open) all.forEach(function (o) { if (o !== x) o.open = false; });
+      });
+    });
+  })();
+</script>
 </body>
 </html>
